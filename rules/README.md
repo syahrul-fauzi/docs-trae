@@ -1,3 +1,10 @@
+---
+title: "SBA-Agentic Rules Index"
+created_at: 2025-12-28
+author: SBA-Agent
+status: draft
+---
+
 # SBA-Agentic Rules Index
 
 Selamat datang di repositori aturan proyek **SBA-Agentic**. Folder ini berisi seluruh pedoman, batasan, dan standar yang mengatur perilaku agen AI dan pengembangan sistem.

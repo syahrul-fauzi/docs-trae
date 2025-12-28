@@ -1,10 +1,8 @@
 ---
-id: sba.governance.improvement_plan
-version: 1.6.0
+title: "Rencana Peningkatan Menyeluruh (Agentic-Driven, Production-Grade)"
+created_at: 2025-12-28
 author: Super Agent
 status: active
-scope: global
-tags: [production-readiness, agentic-driven, tqm, scalability, human-agent-synergy]
 ---
 
 # Rencana Peningkatan Menyeluruh (Agentic-Driven, Production-Grade)
