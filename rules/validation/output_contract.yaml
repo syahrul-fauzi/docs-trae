@@ -1,0 +1,34 @@
+metadata:
+  id: validation.output.contract
+  version: 1.0.0
+  author: sba-team
+  status: active
+  scope: global
+  tags: [safety, validation, hallucination]
+
+description: >
+  Mewajibkan validasi output agent terhadap sumber data resmi (Knowledge Base)
+  untuk mencegah halusinasi sebelum ditampilkan ke user.
+
+trigger:
+  event: agent.output.generated
+  conditions:
+    - field: agent.role
+      operator: equals
+      value: executor
+
+actions:
+  - type: cross_check_knowledge_base
+    params:
+      similarity_threshold: 0.85
+    on_success: continue
+  - type: redact_pii
+    params:
+      mode: automatic
+    on_success: stop
+
+error_handling:
+  strategy: fail_fast
+  on_error:
+    log_level: error
+    emit_event: validation.hallucination_detected

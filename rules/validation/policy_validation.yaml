@@ -1,0 +1,29 @@
+metadata:
+  id: validation.security.policy_validation
+  version: 1.0.0
+  author: sba-team
+  status: active
+  scope: global
+  tags: [security, policy, guardrail]
+
+description: >
+  Validasi kebijakan keamanan dinamis untuk memastikan tindakan agent
+  tidak melanggar batasan keamanan sistem yang lebih luas.
+
+trigger:
+  event: agent.action.planned
+  conditions:
+    - field: action.type
+      operator: exists
+
+actions:
+  - type: verify_against_security_policy
+    params:
+      policy_version: latest
+    on_success: stop
+
+error_handling:
+  strategy: fail_fast
+  on_error:
+    log_level: error
+    emit_event: security.policy_violation

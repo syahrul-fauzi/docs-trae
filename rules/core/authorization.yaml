@@ -1,0 +1,33 @@
+metadata:
+  id: core.authorization.rbac
+  version: 1.0.0
+  author: sba-team
+  status: active
+  scope: global
+  tags: [security, authorization, rbac]
+
+description: >
+  Mengatur kontrol akses berbasis peran (RBAC) dan isolasi tenant
+  untuk memastikan keamanan data antar organisasi.
+
+trigger:
+  event: principal.authenticated
+  conditions:
+    - field: principal.id
+      operator: exists
+
+actions:
+  - type: evaluate_rbac
+    params:
+      roles: [admin, manager, staff]
+    on_success: continue
+  - type: enforce_tenant_boundary
+    params:
+      strict_mode: true
+    on_success: stop
+
+error_handling:
+  strategy: fail_fast
+  on_error:
+    log_level: error
+    emit_event: authz.denied
